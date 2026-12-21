@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — DEKMNS Account Register</title>
+<link rel="icon" href="{{LOGO}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/*CSS*/
+body{background:var(--gray);font-size:16px}
+[hidden]{display:none!important}
+/* ---------- login ---------- */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 15% 0%,#1d5c39 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#123d26 0%,transparent 55%),var(--black);position:relative;overflow:hidden}
+.gate .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 9s ease-in-out infinite}
+.gate .o1{width:280px;height:280px;background:#2f7d52;top:-60px;left:-60px}
+.gate .o2{width:340px;height:340px;background:#0f3a24;bottom:-90px;right:-70px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,24px) scale(1.08)}}
+.gate .card{position:relative;width:100%;max-width:420px;background:rgba(255,255,255,.97);border-radius:24px;padding:clamp(26px,5vw,40px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.gate .brand{color:var(--ink);margin-bottom:22px}
+.gate h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.gate .hint{color:var(--muted);font-size:15px;margin:6px 0 24px}
+.gate .shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.gate .btn{width:100%}
+.lock{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--green);margin-bottom:16px}
+/* ---------- app shell ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(242,243,241,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top .brand{font-size:15px}
+.top .sp{flex:1}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fa866;position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2fa866;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+.top .btn{padding:9px 16px;font-size:13px}
+.who{font-size:13px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main.app{padding:24px 0 72px}
+.grid{display:grid;gap:16px}
+.grid>*,.ov>*{min-width:0}
+.card{background:#fff;border-radius:20px;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line)}
+.card h2{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.in{opacity:0;transform:translateY(18px);animation:rise2 .7s var(--ease) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes rise2{to{opacity:1;transform:none}}
+/* hero */
+.ov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;background:linear-gradient(135deg,#0f3a24,#0b0d0c 85%);color:#fff;border:0;position:relative;overflow:hidden}
+.ov::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(143,196,163,.35),transparent 65%);animation:float 10s ease-in-out infinite}
+.ring{position:relative;width:clamp(150px,24vw,210px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:#8fc4a3;stroke-linecap:round;transition:stroke-dashoffset 1.6s var(--ease);filter:drop-shadow(0 0 8px rgba(143,196,163,.6))}
+.ring .pc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .pc b{font-size:clamp(34px,6vw,52px);letter-spacing:-.03em;line-height:1}
+.ring .pc span{font-size:12px;color:#b6bcb8;letter-spacing:.14em;margin-top:4px}
+.ov .big{font-size:clamp(40px,7vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.ov .big small{font-size:.38em;color:#8fc4a3;font-weight:600;margin-left:8px}
+.ov p{color:#b6bcb8;margin-top:8px}
+.ov .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:18px;overflow:hidden}
+.ov .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4aa876,#b4e3c5);transition:width 1.6s var(--ease)}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;padding:4px 12px;border-radius:99px;background:rgba(143,196,163,.18);color:#b4e3c5;margin-bottom:12px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .n{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.kpi .l{font-size:14px;color:var(--muted);margin-top:4px}
+.kpi.warn .n{color:var(--danger)}
+.kpi{transition:transform .25s var(--ease),box-shadow .25s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(18,61,38,.5)}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+/* chart */
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--muted);font-size:11px}
+.chart .area{fill:url(#ga);opacity:0;transition:opacity 1s .9s}
+.chart.go .area{opacity:1}
+.chart .ln{fill:none;stroke:var(--green-2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chart .bars rect{fill:var(--green-soft);transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .8s var(--ease)}
+.chart.go .bars rect{transform:scaleY(1)}
+.chart .hit{fill:transparent}
+.chart .cur{stroke:var(--green-2);stroke-dasharray:3 3;opacity:0}
+.chart .pt{fill:#fff;stroke:var(--green-2);stroke-width:2.5;opacity:0}
+.tip{position:absolute;pointer-events:none;background:var(--black);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:10px;transform:translate(-50%,-120%);white-space:nowrap;opacity:0;transition:opacity .15s}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* grade bars */
+.gb{display:grid;gap:14px}
+.gb .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.gb .track{height:12px;border-radius:99px;background:var(--gray);overflow:hidden}
+.gb .track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green-2),#4aa876);transition:width 1.2s var(--ease);transition-delay:calc(var(--k) * 90ms)}
+.gb .v{white-space:nowrap;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.gb b{font-weight:600}
+/* heat */
+.heat{display:grid;gap:8px}
+.heat .hr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+.heat .hr>b{font-size:13px;color:var(--muted)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.cell{position:relative;border-radius:10px;padding:13px 0;text-align:center;font-size:14px;font-weight:600;background:hsl(150 30% calc(96% - var(--p) * .42%));color:hsl(150 60% calc(30% - var(--p) * .1%));opacity:0;transform:scale(.6);animation:pop .5s var(--ease) forwards;animation-delay:calc(var(--d) * 22ms + 400ms);cursor:default}
+.cell.hi{color:#fff}
+.cell:hover{outline:2px solid var(--green);z-index:2}
+.cell small{display:block;font-size:10px;font-weight:500;opacity:.8}
+@keyframes pop{to{opacity:1;transform:none}}
+/* recent */
+.feed{list-style:none;display:grid;gap:4px}
+.feed li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:12px;opacity:0;transform:translateX(-14px);animation:slide .5s var(--ease) forwards;animation-delay:calc(var(--d) * 60ms + 300ms)}
+@keyframes slide{to{opacity:1;transform:none}}
+.feed li:hover{background:var(--gray)}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font-weight:700;font-size:14px}
+.feed .t{min-width:0;flex:1}
+.feed .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.feed .t span{font-size:12.5px;color:var(--muted)}
+.feed time{font-size:12px;color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:16px 0}
+/* marquee */
+.tick{overflow:hidden;border-radius:999px;background:var(--black);color:#fff;padding:11px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tick div{display:flex;gap:34px;width:max-content;animation:run 40s linear infinite;font-size:14px}
+.tick span::before{content:"⚡";color:#8fc4a3;margin-right:10px}
+@keyframes run{to{transform:translateX(-50%)}}
+/* table */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.tools .s{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;transition:border-color .2s,box-shadow .2s}
+.tools .s:focus-within{border-color:var(--green-2);box-shadow:0 0 0 4px rgba(29,92,57,.12)}
+.tools .s input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15px;padding:11px 0;background:transparent}
+.tools select{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.seg{display:inline-flex;background:var(--gray);border-radius:999px;padding:4px;gap:2px}
+.seg button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:transparent;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--black);color:#fff}
+.tw{overflow-x:auto;margin:0 -6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th{font-size:12px;letter-spacing:.08em;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--gray);white-space:nowrap}
+tbody tr{animation:fade .35s both;animation-delay:calc(var(--d) * 18ms)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+tbody tr:hover td{background:#fafbfa}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:99px}
+.st.ok{background:var(--green-soft);color:var(--green)}
+.st.no{background:var(--gray);color:var(--muted)}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.pg .btn{padding:8px 16px;font-size:13px}
+.err-box{background:#fdecea;color:var(--danger);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.fail-banner{display:none}
+.mono{font-variant-numeric:tabular-nums}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ov{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.live .tx,.who{display:none}.gb .row{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<section class="gate" id="gate" hidden>
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <form class="card" id="lf" novalidate autocomplete="on">
+    <a class="brand" href="index.html"><img src="{{LOGO}}" alt="" width="38" height="40"><span>DEKMNS Account Register</span></a>
+    <span class="lock" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    <h1>ระบบหลังบ้านสำหรับแอดมิน</h1>
+    <p class="hint">เฉพาะผู้ดูแลที่ได้รับอนุญาตเท่านั้น การเข้าใช้งานทุกครั้งมีบันทึกไว้</p>
+    <div class="err-box" id="lerr" hidden role="alert"></div>
+    <div class="field"><label for="le">อีเมลแอดมิน</label><div class="input"><input id="le" type="email" autocomplete="username" required maxlength="254"></div></div>
+    <div class="field"><label for="lp">รหัสผ่าน</label><div class="input"><input id="lp" type="password" autocomplete="current-password" required maxlength="200"><button type="button" class="show" id="lshow">แสดง</button></div></div>
+    <button class="btn btn-primary" id="lb" type="submit">เข้าสู่ระบบ <span class="arrow">→</span></button>
+  </form>
+</section>
+
+<!-- ===== APP ===== -->
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><img src="{{LOGO}}" alt="" width="34" height="36"><span>Admin</span></a>
+    <span class="sp"></span>
+    <span class="live"><i class="dot"></i><span class="tx" id="upd">กำลังโหลด…</span></span>
+    <span class="who" id="who"></span>
+    <button class="btn btn-ghost" id="rf" type="button">รีเฟรช</button>
+    <button class="btn btn-primary" id="lo" type="button">ออก</button>
+  </div></header>
+
+  <main class="app"><div class="wrap grid">
+    <div class="err-box" id="aerr" hidden role="alert"></div>
+
+    <section class="card ov in" style="--i:0" aria-label="ภาพรวมการสมัคร">
+      <div class="ring" role="img" id="ringA">
+        <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="fg" id="rfg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="pc"><b id="pct">0%</b><span>REGISTERED</span></div>
+      </div>
+      <div>
+        <span class="pill" id="pst">PRE-LAUNCH</span>
+        <div class="big"><span id="reg">0</span><small>/ <span id="tot">0</span> คน</small></div>
+        <p id="sub">นักเรียนที่สมัครบัญชี DEKMNS แล้ว</p>
+        <div class="bar"><i id="hbar"></i></div>
+      </div>
+    </section>
+
+    <section class="grid kpis" aria-label="ตัวเลขสำคัญ">
+      <div class="card kpi in" style="--i:1"><div class="n" id="k1">0</div><div class="l">สมัครวันนี้</div></div>
+      <div class="card kpi in" style="--i:2"><div class="n" id="k2">0</div><div class="l">7 วันที่ผ่านมา</div></div>
+      <div class="card kpi in" style="--i:3"><div class="n" id="k3">0</div><div class="l">รอยืนยันอีเมล</div></div>
+      <div class="card kpi in" id="kf" style="--i:4"><div class="n" id="k4">0</div><div class="l">ส่งอีเมลไม่สำเร็จ</div></div>
+    </section>
+
+    <div class="tick in" style="--i:5" id="tick" hidden><div id="tickin"></div></div>
+
+    <section class="grid two">
+      <div class="card in" style="--i:6">
+        <h2>การสมัครรายวัน (30 วันล่าสุด) <span class="legend"><span><i style="background:var(--green-2)"></i>จำนวน/วัน</span></span></h2>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="card in" style="--i:7">
+        <h2>ตามระดับชั้น</h2>
+        <div class="gb" id="gb"></div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card in" style="--i:8">
+        <h2>แผนที่ความคืบหน้ารายห้อง <span class="legend"><span>ยิ่งเข้มยิ่งสมัครมาก</span></span></h2>
+        <div class="heat" id="heat"></div>
+      </div>
+      <div class="card in" style="--i:9">
+        <h2>สมัครล่าสุด</h2>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </section>
+
+    <section class="card in" style="--i:10" aria-label="รายชื่อนักเรียน">
+      <h2>รายชื่อนักเรียน <span class="mono" id="cnt"></span></h2>
+      <div class="tools">
+        <label class="s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5f6662" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหาชื่อหรือรหัสนักเรียน" maxlength="60" aria-label="ค้นหา"></label>
+        <select id="fg" aria-label="ชั้น"><option value="">ทุกชั้น</option></select>
+        <select id="fc" aria-label="ห้อง"><option value="">ทุกห้อง</option></select>
+        <select id="so" aria-label="เรียงตาม"><option value="class">เรียงตามห้อง</option><option value="recent">สมัครล่าสุดก่อน</option></select>
+        <div class="seg" id="seg" role="group" aria-label="สถานะ">
+          <button type="button" data-v="all" aria-pressed="true">ทั้งหมด</button>
+          <button type="button" data-v="registered" aria-pressed="false">สมัครแล้ว</button>
+          <button type="button" data-v="pending" aria-pressed="false">ยังไม่สมัคร</button>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>ชั้น/ห้อง</th><th>เลขที่</th><th>รหัส</th><th>ชื่อ-สกุล</th><th>สถานะ</th><th>สมัครเมื่อ</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+      <div class="empty" id="te" hidden>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>
+      <div class="pg"><span id="pi"></span><span><button class="btn btn-ghost" id="pp" type="button">← ก่อนหน้า</button> <button class="btn btn-ghost" id="pn" type="button">ถัดไป →</button></span></div>
+    </section>
+  </div></main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const nf = new Intl.NumberFormat('th-TH');
+  const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); } for (const c of kids) e.append(c); return e; };
+  const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; };
+  const clear = (n) => { while (n.firstChild) n.removeChild(n.firstChild); };
+  const first = (n) => String(n || '').trim().split(/\s+/)[0] || '';
+  const bkk = (d) => new Date(d).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const ago = (d) => { const s = Math.max(0, (Date.now() - new Date(d)) / 1000); if (s < 60) return 'เมื่อสักครู่'; if (s < 3600) return Math.floor(s / 60) + ' นาทีที่แล้ว'; if (s < 86400) return Math.floor(s / 3600) + ' ชม.ที่แล้ว'; return Math.floor(s / 86400) + ' วันที่แล้ว'; };
+
+  async function api(path, opt) {
+    const r = await fetch('/api/admin/' + path, { credentials: 'same-origin', cache: 'no-store', ...opt });
+    let body = null; try { body = await r.json(); } catch {}
+    if (r.status === 401 && path !== 'login') { showGate(); throw Object.assign(new Error('auth'), { handled: true }); }
+    if (!r.ok) throw Object.assign(new Error((body && body.error) || 'error'), { status: r.status, retry: r.headers.get('Retry-After') });
+    return body;
+  }
+
+  /* count-up */
+  function countTo(node, to, fmt = (v) => nf.format(Math.round(v)), ms = 1300) {
+    const from = Number(node.dataset.v || 0); node.dataset.v = to;
+    if (RM || from === to) { node.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 4); node.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- gate ---------- */
+  function showGate() { $('app').hidden = true; $('gate').hidden = false; stopTimer(); setTimeout(() => $('le').focus(), 50); }
+  function showApp() { $('gate').hidden = true; $('app').hidden = false; }
+  $('lshow').onclick = () => { const p = $('lp'); const h = p.type === 'password'; p.type = h ? 'text' : 'password'; $('lshow').textContent = h ? 'ซ่อน' : 'แสดง'; };
+  $('lf').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const box = $('lerr'), btn = $('lb'); box.hidden = true;
+    const email = $('le').value.trim(), password = $('lp').value;
+    if (!email || !password) { box.textContent = 'กรุณากรอกอีเมลและรหัสผ่าน'; box.hidden = false; return; }
+    btn.disabled = true;
+    try {
+      await api('login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+      $('lp').value = ''; await boot();
+    } catch (e) {
+      box.textContent = e.status === 429 ? 'พยายามเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : e.status === 401 ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : 'ไม่สามารถเชื่อมต่อได้ ลองใหม่อีกครั้ง';
+      box.hidden = false; const c = $('lf'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    } finally { btn.disabled = false; }
+  });
+  $('lo').onclick = async () => { try { await api('logout', { method: 'POST' }); } catch {} stopTimer(); location.reload(); };
+
+  /* ---------- dashboard ---------- */
+  let STATS = null, firstPaint = true, timer = null;
+  const STATUS = { pre_launch: 'PRE-LAUNCH', launched: 'LAUNCHED', maintenance: 'MAINTENANCE' };
+
+  function paintHero(s) {
+    const { students, registered } = s.totals, pct = s.percent;
+    countTo($('reg'), registered); countTo($('tot'), students);
+    countTo($('pct'), pct, (v) => (Math.round(v * 10) / 10).toFixed(pct % 1 ? 1 : 0) + '%');
+    const C = 326.7; requestAnimationFrame(() => { $('rfg').style.strokeDashoffset = String(C * (1 - pct / 100)); $('hbar').style.width = pct + '%'; });
+    $('ringA').setAttribute('aria-label', `สมัครแล้ว ${pct}%`);
+    $('pst').textContent = STATUS[s.platformStatus] || String(s.platformStatus).toUpperCase();
+    $('sub').textContent = `ยังไม่สมัคร ${nf.format(students - registered)} คน · อัปเดต ${bkk(s.generatedAt)}`;
+    $('upd').textContent = 'สด · ' + bkk(s.generatedAt);
+  }
+  function paintKpis(s) {
+    const days = s.daily, today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' });
+    const t = days.find((d) => d.day === today)?.count || 0;
+    const w = days.slice(-7).reduce((a, d) => a + d.count, 0);
+    countTo($('k1'), t); countTo($('k2'), w); countTo($('k3'), s.pendingLinks); countTo($('k4'), s.emailFailures);
+    $('kf').classList.toggle('warn', s.emailFailures > 0);
+  }
+  function paintChart(s) {
+    const box = $('chart'); clear(box); box.classList.remove('go');
+    const d = s.daily, W = 640, H = 240, L = 34, R = 10, T = 14, B = 28, iw = W - L - R, ih = H - T - B;
+    if (!d.length) { box.append(el('div', { class: 'empty' }, 'ยังไม่มีข้อมูลการสมัคร')); return; }
+    const max = Math.max(4, ...d.map((x) => x.count)), top = Math.ceil(max / 4) * 4;
+    const X = (i) => L + (d.length === 1 ? iw / 2 : (i * iw) / (d.length - 1)), Y = (v) => T + ih - (v / top) * ih;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'กราฟจำนวนการสมัครรายวัน' });
+    const defs = sv('defs'), g = sv('linearGradient', { id: 'ga', x1: 0, y1: 0, x2: 0, y2: 1 });
+    g.append(sv('stop', { offset: '0', 'stop-color': '#1d5c39', 'stop-opacity': '.35' }), sv('stop', { offset: '1', 'stop-color': '#1d5c39', 'stop-opacity': '0' })); defs.append(g); svg.append(defs);
+    for (let i = 0; i <= 4; i++) { const v = (top / 4) * i, y = Y(v); svg.append(sv('line', { class: 'grid-l', x1: L, x2: W - R, y1: y, y2: y })); const tx = sv('text', { class: 'ax', x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = Math.round(v); svg.append(tx); }
+    const bw = Math.max(3, Math.min(14, iw / d.length - 4)), bars = sv('g', { class: 'bars' });
+    d.forEach((p, i) => { const r = sv('rect', { x: X(i) - bw / 2, y: Y(p.count), width: bw, height: Math.max(0, T + ih - Y(p.count)), rx: 3 }); r.style.transitionDelay = i * 22 + 'ms'; bars.append(r); });
+    svg.append(bars);
+    const pts = d.map((p, i) => `${X(i)},${Y(p.count)}`);
+    const line = sv('path', { class: 'ln', d: 'M' + pts.join(' L') });
+    svg.append(sv('path', { class: 'area', d: `M${X(0)},${T + ih} L${pts.join(' L')} L${X(d.length - 1)},${T + ih} Z` }), line);
+    [0, Math.floor((d.length - 1) / 2), d.length - 1].forEach((i, k) => { const tx = sv('text', { class: 'ax', x: X(i), y: H - 8, 'text-anchor': k === 0 ? 'start' : k === 2 ? 'end' : 'middle' }); tx.textContent = new Date(d[i].day + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }); svg.append(tx); });
+    const cur = sv('line', { class: 'cur', y1: T, y2: T + ih }), dot = sv('circle', { class: 'pt', r: 5 });
+    const hit = sv('rect', { class: 'hit', x: L, y: T, width: iw, height: ih }); svg.append(cur, dot, hit); box.append(svg);
+    const tip = el('div', { class: 'tip' }); box.append(tip);
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect(), x = ((ev.clientX - r.left) / r.width) * W, i = Math.max(0, Math.min(d.length - 1, Math.round(((x - L) / iw) * (d.length - 1))));
+      const px = X(i), py = Y(d[i].count);
+      cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.style.opacity = 1; dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.style.opacity = 1;
+      tip.textContent = `${new Date(d[i].day + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })} · ${d[i].count} คน`;
+      tip.style.left = (px / W) * r.width + 'px'; tip.style.top = (py / H) * r.height + 'px'; tip.style.opacity = 1;
+    };
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+    hit.addEventListener('pointerleave', () => { cur.style.opacity = 0; dot.style.opacity = 0; tip.style.opacity = 0; });
+    const len = line.getTotalLength ? line.getTotalLength() : 0;
+    if (!RM && len) { line.style.strokeDasharray = len; line.style.strokeDashoffset = len; line.getBoundingClientRect(); line.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)'; requestAnimationFrame(() => { line.style.strokeDashoffset = 0; }); }
+    requestAnimationFrame(() => box.classList.add('go'));
+  }
+  function paintGrades(s) {
+    const box = $('gb'); clear(box);
+    s.byGrade.forEach((g, k) => {
+      const p = g.total ? (g.registered / g.total) * 100 : 0, fill = el('i', { style: `--k:${k}` });
+      box.append(el('div', { class: 'row' }, el('b', {}, 'ม.' + g.grade), el('div', { class: 'track' }, fill), el('span', { class: 'v' }, `${g.registered}/${g.total} · ${Math.round(p)}%`)));
+      requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = p + '%'; }));
+    });
+  }
+  function paintHeat(s) {
+    const box = $('heat'); clear(box); let n = 0;
+    const by = {}; s.byClassroom.forEach((c) => (by[c.grade] ||= []).push(c));
+    Object.keys(by).sort().forEach((g) => {
+      const cells = el('div', { class: 'cells' });
+      by[g].forEach((c) => {
+        const p = c.total ? (c.registered / c.total) * 100 : 0;
+        const cell = el('div', { class: 'cell' + (p > 55 ? ' hi' : ''), style: `--p:${p};--d:${n++}`, title: `ม.${g}/${c.classroom}: สมัครแล้ว ${c.registered} จาก ${c.total} คน (${Math.round(p)}%)`, role: 'img', 'aria-label': `ม.${g}/${c.classroom} ${Math.round(p)} เปอร์เซ็นต์` }, String(c.classroom), el('small', {}, Math.round(p) + '%'));
+        if (p > 0) cell.style.background = `hsl(150 ${30 + p * .3}% ${92 - p * .62}%)`;
+        cells.append(cell);
+      });
+      box.append(el('div', { class: 'hr' }, el('b', {}, 'ม.' + g), cells));
+    });
+  }
+  function paintRecent(s) {
+    const f = $('feed'); clear(f); const t = $('tickin'); clear(t);
+    if (!s.recent.length) { f.append(el('li', {}, el('span', { class: 'empty' }, 'ยังไม่มีผู้สมัคร'))); $('tick').hidden = true; return; }
+    s.recent.forEach((r, i) => {
+      f.append(el('li', { style: `--d:${i}` }, el('span', { class: 'av' }, first(r.fullName).slice(0, 1) || '?'), el('div', { class: 't' }, el('b', {}, `${r.title || ''}${r.fullName}`), el('span', {}, `ม.${r.grade}/${r.classroom}`)), el('time', { datetime: r.at, title: bkk(r.at) }, ago(r.at))));
+    });
+    const row = s.recent.map((r) => el('span', {}, `คุณ${first(r.fullName)} ม.${r.grade}/${r.classroom} เพิ่งสมัคร`));
+    [...row, ...row.map((n) => n.cloneNode(true))].forEach((n) => t.append(n)); $('tick').hidden = false;
+  }
+  async function loadStats() {
+    try {
+      const s = await api('stats'); STATS = s; $('aerr').hidden = true;
+      paintHero(s); paintKpis(s); paintChart(s); paintGrades(s); paintHeat(s); paintRecent(s); fillFilters(s);
+    } catch (e) { if (e.handled) return; $('aerr').textContent = 'โหลดสถิติไม่สำเร็จ ลองรีเฟรชอีกครั้ง'; $('aerr').hidden = false; }
+  }
+
+  /* ---------- roster table ---------- */
+  const F = { status: 'all', q: '', grade: '', classroom: '', sort: 'class', page: 1 };
+  let filtersReady = false, reqId = 0;
+  function fillFilters(s) {
+    if (filtersReady) return; filtersReady = true;
+    [...new Set(s.byGrade.map((g) => g.grade))].forEach((g) => $('fg').append(el('option', { value: g }, 'ม.' + g)));
+    const rooms = [...new Set(s.byClassroom.map((c) => c.classroom))].sort((a, b) => a - b);
+    rooms.forEach((c) => $('fc').append(el('option', { value: c }, 'ห้อง ' + c)));
+  }
+  async function loadStudents() {
+    const id = ++reqId, p = new URLSearchParams({ status: F.status, q: F.q, sort: F.sort, page: F.page });
+    if (F.grade) p.set('grade', F.grade); if (F.classroom) p.set('classroom', F.classroom);
+    try {
+      const d = await api('students?' + p); if (id !== reqId) return;
+      const tb = $('tb'); clear(tb);
+      d.rows.forEach((r, i) => tb.append(el('tr', { style: `--d:${i}` },
+        el('td', {}, `ม.${r.grade}/${r.classroom}`), el('td', { class: 'mono' }, String(r.number ?? '')), el('td', { class: 'mono' }, r.studentId),
+        el('td', {}, `${r.title || ''}${r.fullName}`),
+        el('td', {}, el('span', { class: 'st ' + (r.registered ? 'ok' : 'no') }, r.registered ? '● สมัครแล้ว' : '○ ยังไม่สมัคร')),
+        el('td', {}, r.registeredAt ? bkk(r.registeredAt) : '—'))));
+      $('te').hidden = d.rows.length > 0; $('cnt').textContent = nf.format(d.total) + ' คน';
+      const pages = Math.max(1, Math.ceil(d.total / d.pageSize));
+      $('pi').textContent = d.total ? `หน้า ${d.page} จาก ${pages}` : ''; $('pp').disabled = d.page <= 1; $('pn').disabled = d.page >= pages;
+    } catch (e) { if (!e.handled) { $('aerr').textContent = 'โหลดรายชื่อไม่สำเร็จ'; $('aerr').hidden = false; } }
+  }
+  let deb; $('q').addEventListener('input', (e) => { clearTimeout(deb); deb = setTimeout(() => { F.q = e.target.value.trim(); F.page = 1; loadStudents(); }, 300); });
+  for (const [id, k] of [['fg', 'grade'], ['fc', 'classroom'], ['so', 'sort']]) $(id).addEventListener('change', (e) => { F[k] = e.target.value; F.page = 1; loadStudents(); });
+  $('seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; F.status = b.dataset.v; F.page = 1; for (const x of $('seg').children) x.setAttribute('aria-pressed', String(x === b)); loadStudents(); });
+  $('pp').onclick = () => { if (F.page > 1) { F.page--; loadStudents(); } };
+  $('pn').onclick = () => { F.page++; loadStudents(); };
+  $('rf').onclick = () => { loadStats(); loadStudents(); };
+
+  /* ---------- boot ---------- */
+  function stopTimer() { clearInterval(timer); timer = null; }
+  async function boot() {
+    try {
+      const me = await api('me'); $('who').textContent = me.email; showApp();
+      await Promise.all([loadStats(), loadStudents()]);
+      stopTimer(); timer = setInterval(() => { if (!document.hidden) loadStats(); }, 30000);
+    } catch (e) { if (!e.handled) { showGate(); } }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && STATS && !$('app').hidden) loadStats(); });
+  boot();
+})();
+</script>
+</body>
+</html>
