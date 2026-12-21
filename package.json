@@ -1,0 +1,16 @@
+{
+  "name": "dekmns-register",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DEKMNS Account Register: landing page + shared authentication service (Vercel + Neon + Resend)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/functions": "^2.0.0"
+  }
+}
